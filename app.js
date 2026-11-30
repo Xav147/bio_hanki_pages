@@ -109,7 +109,7 @@
 
     try {
       const quizzes = await decryptPayload(encryptedEnvelope, passphrase);
-      if (!Array.isArray(quizzes) || quizzes.length !== 6) throw new Error("Payload non valido");
+      if (!Array.isArray(quizzes) || quizzes.length !== 7) throw new Error("Payload non valido");
       quizById.clear();
       quizzes.forEach((quiz, index) => {
         validateQuiz(quiz, `quiz ${index + 1}`);
@@ -210,7 +210,7 @@
       <section class="home-intro" aria-labelledby="home-title">
         <p class="eyebrow">Allenamento offline</p>
         <h1 id="home-title" tabindex="-1">Metti alla prova ciò che sai.</h1>
-        <p class="lead">Sei quiz da 10 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
+        <p class="lead">Sette quiz da 10 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
       </section>
       <section aria-labelledby="quiz-list-title">
         <div class="home-heading-row">
