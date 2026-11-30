@@ -2,6 +2,17 @@
   "use strict";
 
   const STORAGE_KEY = "quiz-biologia-progress-v1";
+  const EXPECTED_QUIZZES = 7;
+  const EXPECTED_QUESTION_COUNTS = {
+    "vie-trasporto-elettroni": 10,
+    "trioso-saccarosio-amido": 10,
+    "piante-cam": 10,
+    "piante-c4": 10,
+    "ferro": 10,
+    "fotosistema-ii": 10,
+    "fisiologia-vegetale": 60
+  };
+  const EXPECTED_TOTAL_QUESTIONS = Object.values(EXPECTED_QUESTION_COUNTS).reduce((total, count) => total + count, 0);
   const app = document.querySelector("#app");
   const announcer = document.querySelector("#announcer");
   const networkStatus = document.querySelector("#network-status");
@@ -109,7 +120,9 @@
 
     try {
       const quizzes = await decryptPayload(encryptedEnvelope, passphrase);
-      if (!Array.isArray(quizzes) || quizzes.length !== 7) throw new Error("Payload non valido");
+      if (!Array.isArray(quizzes) || quizzes.length !== EXPECTED_QUIZZES) throw new Error("Payload non valido");
+      const totalQuestions = quizzes.reduce((total, quiz) => total + (Array.isArray(quiz.questions) ? quiz.questions.length : 0), 0);
+      if (totalQuestions !== EXPECTED_TOTAL_QUESTIONS) throw new Error("Payload non valido");
       quizById.clear();
       quizzes.forEach((quiz, index) => {
         validateQuiz(quiz, `quiz ${index + 1}`);
@@ -174,7 +187,9 @@
       if (typeof quiz[field] !== "string" || !quiz[field].trim()) throw new Error(`${file}: campo “${field}” mancante`);
     }
     if (!/^[a-zA-Z0-9_-]+$/.test(quiz.id)) throw new Error(`${file}: identificatore non valido`);
-    if (!Array.isArray(quiz.questions) || quiz.questions.length !== 10) throw new Error(`${file}: devono esserci esattamente 10 domande`);
+    const expectedQuestions = EXPECTED_QUESTION_COUNTS[quiz.id];
+    if (!Number.isInteger(expectedQuestions) || expectedQuestions < 1) throw new Error(`${file}: identificatore non previsto`);
+    if (!Array.isArray(quiz.questions) || quiz.questions.length !== expectedQuestions) throw new Error(`${file}: devono esserci esattamente ${expectedQuestions} domande`);
 
     quiz.questions.forEach((question, index) => {
       const prefix = `${file}, domanda ${index + 1}`;
@@ -210,7 +225,7 @@
       <section class="home-intro" aria-labelledby="home-title">
         <p class="eyebrow">Allenamento offline</p>
         <h1 id="home-title" tabindex="-1">Metti alla prova ciò che sai.</h1>
-        <p class="lead">Sette quiz da 10 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
+        <p class="lead">Sette quiz per un totale di 120 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
       </section>
       <section aria-labelledby="quiz-list-title">
         <div class="home-heading-row">
