@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Quiz protetti di biologia vegetale, installabili e disponibili offline.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bio Hanki">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Quiz di biologia vegetale</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Quiz di biologia vegetale, torna alla home">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>
+          <strong>Quiz di biologia vegetale</strong>
+          <small>Studio protetto e offline</small>
+        </span>
+      </a>
+      <div class="pwa-actions" aria-label="Stato applicazione">
+        <span class="status-pill" id="network-status">Online</span>
+        <span class="status-pill subtle" id="offline-status">Offline in preparazione</span>
+        <button class="install-button" id="install-button" type="button">Installa</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <section class="loading-screen" aria-live="polite">
+      <div class="loader" aria-hidden="true"></div>
+      <p>Preparazione dell'app…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>I quiz vengono decifrati soltanto su questo dispositivo. La password non viene salvata.</p>
+  </footer>
+
+  <div class="modal-backdrop" id="install-guide" hidden>
+    <section class="install-guide" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <button class="modal-close" id="close-install-guide" type="button" aria-label="Chiudi">×</button>
+      <p class="eyebrow">Installazione</p>
+      <h2 id="install-title">Aggiungi Bio Hanki alla schermata Home</h2>
+      <ol>
+        <li>Apri questa pagina in Safari.</li>
+        <li>Tocca il pulsante <strong>Condividi</strong>.</li>
+        <li>Scegli <strong>Aggiungi alla schermata Home</strong>, poi conferma.</li>
+      </ol>
+      <p>Apri almeno una volta l'app online e attendi lo stato “Offline pronta”.</p>
+    </section>
+  </div>
+
+  <div id="announcer" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+  <noscript><div class="noscript">Per usare i quiz è necessario abilitare JavaScript.</div></noscript>
+</body>
+</html>
