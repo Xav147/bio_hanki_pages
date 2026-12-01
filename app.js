@@ -2,7 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "quiz-biologia-progress-v1";
-  const EXPECTED_QUIZZES = 7;
+  const EXPECTED_QUIZZES = 8;
   const EXPECTED_QUESTION_COUNTS = {
     "vie-trasporto-elettroni": 10,
     "trioso-saccarosio-amido": 10,
@@ -10,7 +10,8 @@
     "piante-c4": 10,
     "ferro": 10,
     "fotosistema-ii": 10,
-    "fisiologia-vegetale": 60
+    "fisiologia-vegetale": 60,
+    "nutrizione-minerale": 30
   };
   const EXPECTED_TOTAL_QUESTIONS = Object.values(EXPECTED_QUESTION_COUNTS).reduce((total, count) => total + count, 0);
   const app = document.querySelector("#app");
@@ -225,7 +226,7 @@
       <section class="home-intro" aria-labelledby="home-title">
         <p class="eyebrow">Allenamento offline</p>
         <h1 id="home-title" tabindex="-1">Metti alla prova ciò che sai.</h1>
-        <p class="lead">Sette quiz per un totale di 120 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
+        <p class="lead">Otto quiz per un totale di 150 domande, con correzione immediata, spiegazioni e riferimento alla pagina del materiale originale.</p>
       </section>
       <section aria-labelledby="quiz-list-title">
         <div class="home-heading-row">

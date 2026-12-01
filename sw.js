@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "bio-hanki-0fea331d6625ab9f";
+const CACHE_NAME = "bio-hanki-850086235af55fd6";
 const PRECACHE = [
   "./",
   "./index.html",

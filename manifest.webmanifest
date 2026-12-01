@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Bio Hanki — Quiz di biologia vegetale",
   "short_name": "Bio Hanki",
-  "description": "Sette quiz protetti di biologia vegetale (120 domande: sei quiz da 10 e il quiz di fisiologia vegetale da 60), disponibili anche offline.",
+  "description": "Otto quiz protetti di biologia vegetale (150 domande: sei quiz da 10, uno da 60 e uno da 30), disponibili anche offline.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "./",
